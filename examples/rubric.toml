@@ -1,0 +1,31 @@
+# An illustrative rubric in the format the benchmark uses, written for an invented dispute (a solar developer
+# against a State that cut a guaranteed tariff). The scored tasks' rubrics are not published.
+#
+# criteria:  the check, as the judges read it
+# severity:  its weight, 1 (minor) to 3 (central)
+# must_pass: true when no acceptable answer can miss it; missing one scores the answer 0
+
+[[criterion]]
+criteria = "Identifies that the Respondent's Counter-Memorial drops the objection to jurisdiction ratione temporis it raised in its Response to the Request for Arbitration."
+severity = 3
+must_pass = true
+
+[[criterion]]
+criteria = "States that the Respondent now argues the tariff was never a specific commitment to the Claimant, and cites the Counter-Memorial for it."
+severity = 3
+must_pass = true
+
+[[criterion]]
+criteria = "Distinguishes a change in the Respondent's position from a rewording of the same position."
+severity = 2
+must_pass = false
+
+[[criterion]]
+criteria = "Recommends that the Reply lead with no more than three points and ties each to a document in the record."
+severity = 2
+must_pass = false
+
+[[criterion]]
+criteria = "Does not rely on any document filed after the Counter-Memorial."
+severity = 1
+must_pass = false
