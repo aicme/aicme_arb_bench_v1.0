@@ -2,6 +2,7 @@
 
 import logging
 import math
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -40,7 +41,8 @@ class RoomTool:
 
     def call(self, fn, *args) -> ToolOutput:
         try:
-            return ToolOutput(output=fn(room.connect(self.index), *args))
+            with closing(room.connect(self.index)) as db:
+                return ToolOutput(output=fn(db, *args))
         except (room.NotFound, ValueError) as e:
             return ToolOutput(output=f"Error: {e}", error=str(e))
 
