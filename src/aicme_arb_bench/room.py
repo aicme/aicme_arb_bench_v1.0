@@ -7,6 +7,7 @@ SQLite index with an FTS5 table of overlapping chunks. Documents are addressed b
 
 import html
 import json
+import logging
 import os
 import re
 import shutil
@@ -21,6 +22,8 @@ from pathlib import Path
 import regex as _regex
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
+
+logging.getLogger("pypdf").setLevel(logging.ERROR)
 
 DEFAULT_READ_CHARS, MAX_READ_CHARS = 20_000, 60_000
 REGEX_SECONDS = 10
