@@ -9,7 +9,7 @@ requires-python = ">=3.13"
 dependencies = [
     "model-library==0.1.34",
     "simpleeval>=1.0.7",
-    "pypdf>=5.0",
+    "pypdf[crypto]>=7.1",
     "regex>=2024.9.11",
     "python-dotenv>=1.0",
 ]
