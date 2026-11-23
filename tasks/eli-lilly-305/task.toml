@@ -1,7 +1,7 @@
 [task]
 id = "eli-lilly-305"
 title = "Burden of proof"
-category = "retrieval"
-area = "Jurisdiction, procedure and proof"
+type = "retrieval"
+category = "Jurisdiction, procedure and proof"
 as_of = "After the hearing and before the post-hearing briefs"
 record_cut = "2016-07-24"

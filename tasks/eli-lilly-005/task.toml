@@ -1,7 +1,7 @@
 [task]
 id = "eli-lilly-005"
 title = "What the costs ruling could mean"
-category = "legal analysis"
-area = "Prognosis, costs and post award"
+type = "legal analysis"
+category = "Prognosis, costs and post award"
 as_of = "Record closed after the costs submissions of 22 August 2016"
 record_cut = "2017-03-15"
