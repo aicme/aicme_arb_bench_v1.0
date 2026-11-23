@@ -11,6 +11,7 @@ dependencies = [
     "simpleeval>=1.0.7",
     "pypdf>=5.0",
     "regex>=2024.9.11",
+    "python-dotenv>=1.0",
 ]
 
 [project.optional-dependencies]

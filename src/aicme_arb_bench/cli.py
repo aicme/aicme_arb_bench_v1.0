@@ -2,8 +2,11 @@
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
+
+from dotenv import find_dotenv, load_dotenv
 
 from . import routing, tasks
 from .judging import panel
@@ -16,7 +19,13 @@ def _index(args: argparse.Namespace) -> None:
     build_index(args.room, args.out)
 
 
+def _need_key() -> None:
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        sys.exit("OPENROUTER_API_KEY is not set: copy .env.example to .env and add your key, or export it.")
+
+
 def _run(args: argparse.Namespace) -> None:
+    _need_key()
     task = tasks.load(args.task)
     try:
         result = run_task(
@@ -46,6 +55,7 @@ def _run(args: argparse.Namespace) -> None:
 
 
 def _grade(args: argparse.Namespace) -> None:
+    _need_key()
     rubric = tasks.load_rubric(args.rubric)
     answer = args.answer.read_text() if args.answer.is_file() else ""
     verdicts = panel(rubric, answer) if answer.strip() else []
@@ -53,6 +63,7 @@ def _grade(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    load_dotenv(find_dotenv(usecwd=True))
     parser = argparse.ArgumentParser(prog="aicme-arb")
     sub = parser.add_subparsers(required=True)
 
