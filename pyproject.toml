@@ -1,0 +1,46 @@
+[project]
+name = "aicme-arb-bench"
+version = "1.0.0"
+description = "aicme_arb_bench v1.0: agents working inside the record of a real investment-treaty arbitration"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "AICME Labs, Inc." }]
+requires-python = ">=3.13"
+dependencies = [
+    "model-library==0.1.34",
+    "simpleeval>=1.0.7",
+    "pypdf>=5.0",
+    "regex>=2024.9.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.8", "pyright>=1.1.390"]
+
+[project.scripts]
+aicme-arb = "aicme_arb_bench.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aicme_arb_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "E501",    # prompts and tool descriptions are kept verbatim; the formatter wraps code
+    "RUF001",  # task areas use typographic apostrophes
+    "RUF012",  # tool schemas are class attributes, as model-library's Tool expects
+]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.13"
