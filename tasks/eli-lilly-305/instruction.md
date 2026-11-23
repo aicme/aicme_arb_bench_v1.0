@@ -1,0 +1,1 @@
+We file Lilly's post-hearing brief tomorrow. The Tribunal asked whether the burden of proof can shift, and Canada says the whole burden is ours. For each thing the Tribunal has to decide, tell me who really carries the burden, where we can credibly argue it sits with Canada or has shifted, and where we should not try.

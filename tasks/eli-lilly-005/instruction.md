@@ -1,0 +1,1 @@
+Eli Lilly's CFO wants to book a provision for the costs of its NAFTA arbitration against Canada before the award comes out. Tell them what each side has asked the tribunal to award in costs and on what grounds, and what that means for Lilly in money if it wins and if it loses.
