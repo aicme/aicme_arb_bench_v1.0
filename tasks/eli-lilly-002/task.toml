@@ -1,7 +1,7 @@
 [task]
 id = "eli-lilly-002"
 title = "How Lilly's case changed"
-category = "legal analysis"
-area = "Parties’ pleadings and positions"
+type = "legal analysis"
+category = "Parties’ pleadings and positions"
 as_of = "Record closed after the costs submissions of 22 August 2016"
 record_cut = "2017-03-15"

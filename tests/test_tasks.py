@@ -4,7 +4,7 @@ from aicme_arb_bench import tasks
 from aicme_arb_bench.judging import prompt_for
 
 ROOT = Path(__file__).resolve().parents[1]
-AREAS = {
+CATEGORIES = {
     "Parties’ pleadings and positions",
     "Jurisdiction, procedure and proof",
     "Treaty standards",
@@ -13,12 +13,12 @@ AREAS = {
 }
 
 
-def test_every_published_task_loads_and_covers_each_area_once() -> None:
+def test_every_published_task_loads_and_covers_each_category_once() -> None:
     loaded = [tasks.load(d) for d in sorted((ROOT / "tasks").iterdir())]
-    assert {t.area for t in loaded} == AREAS and len(loaded) == len(AREAS)
+    assert {t.category for t in loaded} == CATEGORIES and len(loaded) == len(CATEGORIES)
     for t in loaded:
         assert t.question and "---" not in t.question
-        assert t.category in {"legal analysis", "retrieval"}
+        assert t.type in {"legal analysis", "retrieval"}
 
 
 def test_example_rubric_and_judge_prompt() -> None:

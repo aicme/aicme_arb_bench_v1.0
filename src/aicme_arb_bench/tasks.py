@@ -10,7 +10,7 @@ class Task:
     id: str
     title: str
     category: str
-    area: str
+    type: str
     as_of: str
     record_cut: str
     question: str
@@ -22,7 +22,7 @@ def load(folder: Path) -> Task:
         id=meta["id"],
         title=meta["title"],
         category=meta["category"],
-        area=meta["area"],
+        type=meta["type"],
         as_of=meta["as_of"],
         record_cut=meta["record_cut"],
         question=(folder / "instruction.md").read_text().strip(),

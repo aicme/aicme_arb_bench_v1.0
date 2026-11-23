@@ -15,7 +15,7 @@ Results, figures and method: [aicmelabs.com/benchmarks/aicme_arb_bench_v1.0](htt
 | `tasks/` | One scored task from each task category, as the agent received it |
 | `results/` | The v1.0 results: per model, per category, judge agreement, judge lean, run-to-run consistency |
 | `examples/` | An illustrative rubric in the benchmark's format, for an invented dispute |
-| `tests/` | Unit tests for the room, scoring, statistics, routing and tasks |
+| `tests/` | Unit tests for the room, the agent loop, routing, scoring, statistics and tasks |
 
 The other scored tasks, every rubric and every reference answer stay private. A published task can reach the data
 models are trained on, and a model scored on a task it has seen measures recall, not the work the task is meant to
@@ -23,16 +23,16 @@ test. The five tasks published here are retired from the next version for that r
 
 ## Tasks
 
-| Task | Category | Area | Record as of |
+| Task | Category | Type | Record as of |
 |---|---|---|---|
-| [`eli-lilly-002`](tasks/eli-lilly-002) | Legal analysis | Parties’ pleadings and positions | Close of the record, before the award |
-| [`eli-lilly-102`](tasks/eli-lilly-102) | Retrieval | Experts, witnesses and legal exhibits | The eve of the hearing |
-| [`eli-lilly-305`](tasks/eli-lilly-305) | Retrieval | Jurisdiction, procedure and proof | After the hearing |
-| [`eli-lilly-404`](tasks/eli-lilly-404) | Legal analysis | Treaty standards | After the hearing |
-| [`eli-lilly-005`](tasks/eli-lilly-005) | Legal analysis | Prognosis, costs and post award | Close of the record, before the award |
+| [`eli-lilly-002`](tasks/eli-lilly-002) | Parties’ pleadings and positions | Legal analysis | Record closed after the costs submissions of 22 August 2016 |
+| [`eli-lilly-102`](tasks/eli-lilly-102) | Experts, witnesses and legal exhibits | Retrieval | The eve of the hearing |
+| [`eli-lilly-305`](tasks/eli-lilly-305) | Jurisdiction, procedure and proof | Retrieval | After the hearing and before the post-hearing briefs |
+| [`eli-lilly-404`](tasks/eli-lilly-404) | Treaty standards | Legal analysis | After the hearing and before the post-hearing briefs |
+| [`eli-lilly-005`](tasks/eli-lilly-005) | Prognosis, costs and post award | Legal analysis | Record closed after the costs submissions of 22 August 2016 |
 
-Each folder holds `instruction.md`, the question exactly as the agent received it, and `task.toml`, with the date at
-which the record was cut. Nothing dated after the cut is in the agent's room, so the record never shows how the case
+Each folder holds `instruction.md`, the question exactly as the agent received it, and `task.toml`, with the task's
+title, category and type, the point in the case it is set at, and `record_cut`, the date at which the record was cut. Nothing dated after the cut is in the agent's room, so the record never shows how the case
 ended. The award itself is public, so a model may still know the outcome from its training data.
 
 ## How a task runs
@@ -98,11 +98,11 @@ for the API key the `run` and `grade` commands need.
 
 ## Results
 
-All figures are percentages unless named otherwise.
+Scores, intervals and consistency shares are percentages; judge agreement and kappa are fractions; lean is in points.
 
 - `results/models.csv`: gated score and partial credit with 95% intervals, cost, time, tokens and turns per run, and
   each model's reasoning effort.
-- `results/categories.csv`: gated score and partial credit per task category.
+- `results/categories.csv`: gated score, with its 95% interval, and partial credit per task category.
 - `results/judge_agreement.csv`: agreement and Cohen's kappa for each pair of judges, on all checks and on must-pass
   checks.
 - `results/judge_lean.csv`: how far each judge leans toward its own lab's models, in points, net of its usual

@@ -1,7 +1,7 @@
 [task]
 id = "eli-lilly-102"
 title = "Patent Office guidance and practice as evidence that utility law changed"
-category = "retrieval"
-area = "Experts, witnesses and legal exhibits"
+type = "retrieval"
+category = "Experts, witnesses and legal exhibits"
 as_of = "The eve of the hearing"
 record_cut = "2016-05-29"
