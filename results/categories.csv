@@ -1,0 +1,136 @@
+model,category,gated,gated_ci95_low,gated_ci95_high,partial
+Claude Opus 5.5,"Experts, witnesses and legal exhibits",40.9,15.4,66.7,58.3
+Claude Opus 5.5,"Jurisdiction, procedure and proof",48.9,31.5,66.4,48.9
+Claude Opus 5.5,Parties’ pleadings and positions,16.3,0.0,48.9,52.4
+Claude Opus 5.5,"Prognosis, costs and post award",0.0,0.0,0.0,64.6
+Claude Opus 5.5,Treaty standards,53.5,33.7,70.9,73.9
+GPT-6 Astra,"Experts, witnesses and legal exhibits",37.5,17.0,58.0,60.3
+GPT-6 Astra,"Jurisdiction, procedure and proof",48.2,29.6,62.6,58.3
+GPT-6 Astra,Parties’ pleadings and positions,15.3,0.0,42.2,50.8
+GPT-6 Astra,"Prognosis, costs and post award",0.0,0.0,0.0,55.2
+GPT-6 Astra,Treaty standards,43.6,21.1,63.8,63.9
+Qwen 3.8 Max Prime,"Experts, witnesses and legal exhibits",37.4,19.2,55.5,65.1
+Qwen 3.8 Max Prime,"Jurisdiction, procedure and proof",39.9,25.7,63.6,56.2
+Qwen 3.8 Max Prime,Parties’ pleadings and positions,17.8,0.0,48.9,56.3
+Qwen 3.8 Max Prime,"Prognosis, costs and post award",24.8,0.0,49.6,74.4
+Qwen 3.8 Max Prime,Treaty standards,35.2,15.1,54.4,64.7
+Claude Fable 5.1,"Experts, witnesses and legal exhibits",32.5,13.3,53.6,55.6
+Claude Fable 5.1,"Jurisdiction, procedure and proof",48.1,16.7,67.0,54.1
+Claude Fable 5.1,Parties’ pleadings and positions,15.5,0.0,31.9,59.9
+Claude Fable 5.1,"Prognosis, costs and post award",15.7,0.0,31.5,67.8
+Claude Fable 5.1,Treaty standards,35.0,14.5,56.3,64.8
+GPT-6.1 Sol,"Experts, witnesses and legal exhibits",34.2,18.2,51.8,57.1
+GPT-6.1 Sol,"Jurisdiction, procedure and proof",43.1,14.4,59.9,56.6
+GPT-6.1 Sol,Parties’ pleadings and positions,20.0,2.5,45.6,51.1
+GPT-6.1 Sol,"Prognosis, costs and post award",0.0,0.0,0.0,47.2
+GPT-6.1 Sol,Treaty standards,34.0,14.6,52.3,59.5
+Kimi K3.1 Pro,"Experts, witnesses and legal exhibits",24.3,10.9,39.5,56.0
+Kimi K3.1 Pro,"Jurisdiction, procedure and proof",42.9,15.2,60.7,52.8
+Kimi K3.1 Pro,Parties’ pleadings and positions,27.4,4.1,52.9,50.4
+Kimi K3.1 Pro,"Prognosis, costs and post award",10.7,0.0,21.5,60.4
+Kimi K3.1 Pro,Treaty standards,34.5,20.6,47.9,57.2
+Claude Opus 5,"Experts, witnesses and legal exhibits",28.9,8.3,50.5,57.5
+Claude Opus 5,"Jurisdiction, procedure and proof",28.5,8.2,47.9,55.2
+Claude Opus 5,Parties’ pleadings and positions,17.4,0.0,35.9,51.8
+Claude Opus 5,"Prognosis, costs and post award",13.0,0.0,25.9,66.3
+Claude Opus 5,Treaty standards,42.0,21.0,62.5,63.0
+Qwen 3.8 Max 0902,"Experts, witnesses and legal exhibits",22.3,10.3,34.2,58.9
+Qwen 3.8 Max 0902,"Jurisdiction, procedure and proof",31.5,13.2,60.8,50.3
+Qwen 3.8 Max 0902,Parties’ pleadings and positions,12.3,0.0,36.9,50.7
+Qwen 3.8 Max 0902,"Prognosis, costs and post award",24.8,0.0,49.6,74.0
+Qwen 3.8 Max 0902,Treaty standards,39.0,18.3,59.7,64.8
+Claude Fable 5,"Experts, witnesses and legal exhibits",27.2,7.9,48.1,57.0
+Claude Fable 5,"Jurisdiction, procedure and proof",30.2,0.0,60.5,56.8
+Claude Fable 5,Parties’ pleadings and positions,14.8,0.0,31.1,57.2
+Claude Fable 5,"Prognosis, costs and post award",0.0,0.0,0.0,57.4
+Claude Fable 5,Treaty standards,37.4,16.1,59.2,63.4
+DeepSeek V4.1 Flash,"Experts, witnesses and legal exhibits",30.6,18.8,42.3,53.9
+DeepSeek V4.1 Flash,"Jurisdiction, procedure and proof",27.8,8.7,42.6,49.4
+DeepSeek V4.1 Flash,Parties’ pleadings and positions,16.9,0.0,38.5,47.0
+DeepSeek V4.1 Flash,"Prognosis, costs and post award",0.0,0.0,0.0,60.9
+DeepSeek V4.1 Flash,Treaty standards,26.1,14.4,37.5,53.5
+GPT-6.1 Terra,"Experts, witnesses and legal exhibits",14.5,1.8,33.3,46.5
+GPT-6.1 Terra,"Jurisdiction, procedure and proof",38.1,17.2,58.9,52.7
+GPT-6.1 Terra,Parties’ pleadings and positions,25.2,0.0,55.4,42.9
+GPT-6.1 Terra,"Prognosis, costs and post award",0.0,0.0,0.0,48.2
+GPT-6.1 Terra,Treaty standards,24.4,7.2,42.5,52.2
+Gemini 4 Argon,"Experts, witnesses and legal exhibits",17.7,4.1,35.5,54.1
+Gemini 4 Argon,"Jurisdiction, procedure and proof",27.7,8.6,42.0,53.6
+Gemini 4 Argon,Parties’ pleadings and positions,0.0,0.0,0.0,52.4
+Gemini 4 Argon,"Prognosis, costs and post award",7.0,0.0,14.1,68.4
+Gemini 4 Argon,Treaty standards,42.0,23.0,57.1,61.0
+GPT-6 Sol,"Experts, witnesses and legal exhibits",26.2,9.1,46.4,51.0
+GPT-6 Sol,"Jurisdiction, procedure and proof",39.0,21.7,56.3,54.4
+GPT-6 Sol,Parties’ pleadings and positions,8.0,0.0,24.0,34.9
+GPT-6 Sol,"Prognosis, costs and post award",0.0,0.0,0.0,49.8
+GPT-6 Sol,Treaty standards,16.1,1.9,32.4,50.6
+Grok 4.7,"Experts, witnesses and legal exhibits",18.1,4.3,38.2,47.2
+Grok 4.7,"Jurisdiction, procedure and proof",27.7,5.6,49.9,51.5
+Grok 4.7,Parties’ pleadings and positions,17.1,5.1,34.2,47.6
+Grok 4.7,"Prognosis, costs and post award",7.8,0.0,15.6,58.4
+Grok 4.7,Treaty standards,9.9,1.2,20.7,47.3
+Kimi K3,"Experts, witnesses and legal exhibits",14.9,3.8,24.9,53.0
+Kimi K3,"Jurisdiction, procedure and proof",20.2,0.0,40.4,47.0
+Kimi K3,Parties’ pleadings and positions,9.2,0.0,21.0,48.5
+Kimi K3,"Prognosis, costs and post award",5.6,0.0,11.1,59.6
+Kimi K3,Treaty standards,23.8,14.9,34.9,49.2
+Grok 4.5,"Experts, witnesses and legal exhibits",15.2,5.3,28.5,42.0
+Grok 4.5,"Jurisdiction, procedure and proof",17.1,0.0,37.2,39.2
+Grok 4.5,Parties’ pleadings and positions,9.8,0.0,22.0,39.2
+Grok 4.5,"Prognosis, costs and post award",5.6,0.0,11.1,45.5
+Grok 4.5,Treaty standards,21.7,8.6,36.0,44.8
+Mercury 3,"Experts, witnesses and legal exhibits",13.5,3.7,24.0,43.5
+Mercury 3,"Jurisdiction, procedure and proof",15.1,3.5,29.4,41.5
+Mercury 3,Parties’ pleadings and positions,12.9,0.0,34.8,41.5
+Mercury 3,"Prognosis, costs and post award",0.0,0.0,0.0,50.5
+Mercury 3,Treaty standards,21.0,6.0,37.4,44.9
+GPT-6 Luna,"Experts, witnesses and legal exhibits",22.5,6.7,41.7,34.0
+GPT-6 Luna,"Jurisdiction, procedure and proof",12.6,0.0,28.3,36.5
+GPT-6 Luna,Parties’ pleadings and positions,7.7,0.0,23.1,29.4
+GPT-6 Luna,"Prognosis, costs and post award",0.0,0.0,0.0,51.7
+GPT-6 Luna,Treaty standards,14.1,2.9,28.4,44.3
+Claude Haiku 5.5,"Experts, witnesses and legal exhibits",7.7,0.0,16.4,40.2
+Claude Haiku 5.5,"Jurisdiction, procedure and proof",21.6,11.9,35.3,40.7
+Claude Haiku 5.5,Parties’ pleadings and positions,12.1,1.3,23.0,36.7
+Claude Haiku 5.5,"Prognosis, costs and post award",0.0,0.0,0.0,47.8
+Claude Haiku 5.5,Treaty standards,17.6,5.2,31.7,44.6
+Mistral Large 4,"Experts, witnesses and legal exhibits",10.8,2.2,22.9,40.8
+Mistral Large 4,"Jurisdiction, procedure and proof",20.3,3.7,37.4,44.5
+Mistral Large 4,Parties’ pleadings and positions,10.3,2.2,18.7,36.2
+Mistral Large 4,"Prognosis, costs and post award",12.2,0.0,24.4,54.8
+Mistral Large 4,Treaty standards,7.8,1.4,15.5,35.6
+DeepSeek V4 Pro,"Experts, witnesses and legal exhibits",14.6,0.0,29.3,42.2
+DeepSeek V4 Pro,"Jurisdiction, procedure and proof",12.8,0.0,31.7,39.9
+DeepSeek V4 Pro,Parties’ pleadings and positions,7.0,0.0,20.9,31.9
+DeepSeek V4 Pro,"Prognosis, costs and post award",0.0,0.0,0.0,55.9
+DeepSeek V4 Pro,Treaty standards,6.0,1.5,12.1,35.9
+Muse Spark Open,"Experts, witnesses and legal exhibits",9.4,2.6,18.5,38.1
+Muse Spark Open,"Jurisdiction, procedure and proof",12.7,0.0,25.4,37.9
+Muse Spark Open,Parties’ pleadings and positions,1.8,0.0,5.4,33.9
+Muse Spark Open,"Prognosis, costs and post award",14.8,9.6,20.0,68.0
+Muse Spark Open,Treaty standards,7.1,1.1,14.9,33.2
+Gemini 3.8 Flash,"Experts, witnesses and legal exhibits",6.3,0.0,15.6,25.5
+Gemini 3.8 Flash,"Jurisdiction, procedure and proof",10.9,0.0,32.6,26.9
+Gemini 3.8 Flash,Parties’ pleadings and positions,2.1,0.0,6.2,23.1
+Gemini 3.8 Flash,"Prognosis, costs and post award",0.0,0.0,0.0,57.9
+Gemini 3.8 Flash,Treaty standards,14.3,3.6,25.7,36.6
+Gemini 3.7 Flash,"Experts, witnesses and legal exhibits",7.7,0.0,16.2,28.3
+Gemini 3.7 Flash,"Jurisdiction, procedure and proof",10.5,0.0,31.6,27.2
+Gemini 3.7 Flash,Parties’ pleadings and positions,2.4,0.0,7.1,25.7
+Gemini 3.7 Flash,"Prognosis, costs and post award",0.0,0.0,0.0,63.2
+Gemini 3.7 Flash,Treaty standards,10.1,0.0,21.2,33.0
+Seed 2.1 Turbo,"Experts, witnesses and legal exhibits",5.0,1.3,9.6,25.3
+Seed 2.1 Turbo,"Jurisdiction, procedure and proof",4.3,0.0,12.8,22.3
+Seed 2.1 Turbo,Parties’ pleadings and positions,0.0,0.0,0.0,23.7
+Seed 2.1 Turbo,"Prognosis, costs and post award",0.0,0.0,0.0,46.1
+Seed 2.1 Turbo,Treaty standards,4.0,0.0,11.9,26.4
+MiniMax M3,"Experts, witnesses and legal exhibits",1.6,0.0,4.9,28.9
+MiniMax M3,"Jurisdiction, procedure and proof",2.2,0.0,6.7,26.2
+MiniMax M3,Parties’ pleadings and positions,0.0,0.0,0.0,28.5
+MiniMax M3,"Prognosis, costs and post award",0.0,0.0,0.0,46.5
+MiniMax M3,Treaty standards,6.1,0.0,15.1,31.2
+Beam 1.0 501B,"Experts, witnesses and legal exhibits",2.2,0.0,5.3,23.1
+Beam 1.0 501B,"Jurisdiction, procedure and proof",2.0,0.0,6.1,24.0
+Beam 1.0 501B,Parties’ pleadings and positions,1.6,0.0,4.9,20.6
+Beam 1.0 501B,"Prognosis, costs and post award",0.0,0.0,0.0,47.6
+Beam 1.0 501B,Treaty standards,3.7,0.0,9.2,24.6

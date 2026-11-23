@@ -1,0 +1,4 @@
+judge_a,judge_b,agreement,kappa,agreement_must_pass,kappa_must_pass
+Claude Opus 5.5,GPT-6 Astra,0.917,0.834,0.919,0.813
+Claude Opus 5.5,Gemini 4 Argon,0.948,0.895,0.953,0.886
+GPT-6 Astra,Gemini 4 Argon,0.915,0.830,0.916,0.803
