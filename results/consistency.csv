@@ -1,0 +1,29 @@
+model,both_pass_pct,one_passes_pct,neither_passes_pct
+All models,20,20,60
+Claude Opus 5.5,40,20,40
+GPT-6 Astra,40,20,40
+GPT-6.1 Sol,40,20,40
+Kimi K3.1 Pro,35,30,35
+Qwen 3.8 Max Prime,35,25,40
+Claude Opus 5,30,25,45
+Claude Fable 5,30,20,50
+GPT-6.1 Terra,30,15,55
+Claude Fable 5.1,25,35,40
+DeepSeek V4.1 Flash,25,30,45
+Qwen 3.8 Max 0902,25,25,50
+Gemini 4 Argon,25,20,55
+GPT-6 Sol,25,15,60
+GPT-6 Luna,20,15,65
+Kimi K3,15,30,55
+Grok 4.7,15,25,60
+Grok 4.5,15,25,60
+Mercury 3,15,25,60
+Claude Haiku 5.5,15,25,60
+Mistral Large 4,10,25,65
+DeepSeek V4 Pro,10,15,75
+Gemini 3.8 Flash,10,10,80
+Muse Spark Open,5,25,70
+Gemini 3.7 Flash,5,15,80
+Beam 1.0 501B,5,10,85
+Seed 2.1 Turbo,5,5,90
+MiniMax M3,5,5,90
