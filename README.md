@@ -66,7 +66,7 @@ Model scores are means over a model's scored runs, with 95% intervals from a boo
 
 ## Quick start
 
-Requires Python 3.13 and [uv](https://docs.astral.sh/uv/). OCR of scanned PDFs needs Tesseract and Poppler.
+Requires Python 3.13, [uv](https://docs.astral.sh/uv/) and make. OCR of scanned PDFs needs Tesseract and Poppler.
 
 ```bash
 uv sync
@@ -89,11 +89,11 @@ through OpenRouter at high reasoning effort.
 ## Development
 
 ```bash
-uv sync --extra dev
-uv run ruff format --check . && uv run ruff check . && uv run pyright && uv run pytest
+make install
+make check
 ```
 
-CI runs the same checks on every push and pull request (`.github/workflows/checks.yml`). Copy `.env.example` to `.env`
+`make help` lists the other targets. CI runs `make check` on every push and pull request. Copy `.env.example` to `.env`
 for the API key the `run` and `grade` commands need.
 
 ## Results
