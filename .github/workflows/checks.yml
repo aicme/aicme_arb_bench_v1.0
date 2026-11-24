@@ -7,7 +7,9 @@ on:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    # Blacksmith's runner, on GitHub's own image: GitHub refuses the org's hosted jobs for
+    # billing (Michael's `blacksmith: every repo`, 24 Nov 2026).
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6

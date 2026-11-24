@@ -1,0 +1,4 @@
+# actionlint's settings: the labels of Blacksmith's runners the workflows run on, so it knows them.
+self-hosted-runner:
+  labels:
+    - blacksmith-2vcpu-ubuntu-2404
