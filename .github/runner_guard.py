@@ -12,6 +12,10 @@ Blacksmith's labels instead, which boot GitHub's own images:
     windows-latest, windows-2025  ->  blacksmith-2vcpu-windows-2025
     macos-latest, macos-15        ->  blacksmith-6vcpu-macos-latest
 
+Blacksmith has no Windows on Arm runner and no Intel macOS one, so for those labels
+(`windows-11-arm`, `macos-15-intel`, `macos-15-large`) the guard names the nearest
+runner and the architecture it runs on instead.
+
 It reads every word of every workflow, comments and scripts included, not only
 `runs-on`'s value, so a label reached through a matrix, an expression's fallback or a
 reusable workflow's input is caught too, and no reading of YAML can miss one. So a
@@ -19,9 +23,9 @@ workflow never names a hosted label, even in a comment (`# was ubuntu-latest`): 
 it GitHub's hosted Ubuntu runner instead. It reads the whole tree, so a PR fails while
 any workflow names one, whether the PR changed that workflow or not.
 
-CI runs it on every PR (`.github/workflows/runner-guard.yml`), from the repo's root:
-
-    python3 -I scripts/runner_guard.py
+CI runs it on every PR (`.github/workflows/runner-guard.yml`), from the repo's root,
+as `python3 -I scripts/runner_guard.py` in cube and `python3 -I .github/runner_guard.py`
+in the other repos.
 
 Standard library only, and Python 3.12 (the runner's own), so it runs with nothing
 installed. The same file is in every aicme repo with workflows, at
@@ -57,6 +61,11 @@ HOSTED = re.compile(
 # A word as YAML and GitHub's expressions write a label: letters, digits, dots, dashes
 # and underscores, between anything else (spaces, quotes, commas, brackets, colons).
 WORD = re.compile(r"[A-Za-z0-9_.-]+")
+# Hosted labels whose architecture no Blacksmith runner has (actions/runner-images'
+# README, 24 Nov 2026): Windows on Arm, and macOS on Intel, which `-intel` and `-large`
+# name (`-xlarge` is Apple silicon). Each with the nearest runner's architecture.
+WINDOWS_ARM = ("Windows on Arm", "x64")
+INTEL_MACOS = ("Intel macOS", "Apple silicon")
 # What an annotation's property can't hold as itself (GitHub's toolkit escapes these).
 PROPERTY_ESCAPES = str.maketrans(
     {"%": "%25", "\r": "%0D", "\n": "%0A", ":": "%3A", ",": "%2C"}
@@ -73,11 +82,20 @@ class Hit:
     def annotation(self) -> str:
         """GitHub's error line, which marks the label on the PR's files."""
         where = str(self.path).translate(PROPERTY_ESCAPES)
+        nearest = suggest(self.label)
+        missing = gap(self.label)
+        if missing is None:
+            advice = f"use {nearest}, Blacksmith's label for it"
+        else:
+            kind, architecture = missing
+            advice = (
+                f"Blacksmith has no {kind} runner, so the nearest is {nearest}, "
+                f"on {architecture}"
+            )
         return (
             f"::error file={where},line={self.line},col={self.column}"
             f"::{self.label} is a GitHub-hosted runner label, and GitHub refuses "
-            f"aicme's hosted jobs: use {suggest(self.label)}, Blacksmith's label "
-            "for it\n"
+            f"aicme's hosted jobs: {advice}\n"
         )
 
 
@@ -93,12 +111,24 @@ def suggest(label: str) -> str:
     return "blacksmith-2vcpu-ubuntu-2404"
 
 
+def gap(label: str) -> tuple[str, str] | None:
+    """What Blacksmith lacks for a hosted label, and the architecture of `suggest`'s."""
+    lower = label.lower()
+    if lower.startswith("windows") and lower.endswith("-arm"):
+        return WINDOWS_ARM
+    if lower.startswith("macos") and lower.endswith(("-intel", "-large")):
+        return INTEL_MACOS
+    return None
+
+
 def find_hosted(path: Path, text: str) -> Iterator[Hit]:
     """Each hosted label the workflow names, with its line and column (both from 1)."""
     for number, line in enumerate(text.splitlines(), start=1):
         for word in WORD.finditer(line):
-            if HOSTED.fullmatch(word.group()):
-                yield Hit(path, number, word.start() + 1, word.group())
+            # A full stop after a label isn't part of it (`# was ubuntu-latest.`).
+            label = word.group().rstrip(".")
+            if HOSTED.fullmatch(label):
+                yield Hit(path, number, word.start() + 1, label)
 
 
 def workflows(root: Path) -> list[Path]:
