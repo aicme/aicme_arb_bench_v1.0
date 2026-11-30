@@ -1,0 +1,33 @@
+# The runner guard: a PR fails while any workflow here names a GitHub-hosted runner label, so
+# every job runs on Blacksmith's runners. GitHub refuses the aicme org's hosted jobs for billing,
+# and Michael moved every aicme repo to Blacksmith (`blacksmith: every repo`), then asked for this
+# check (`lets do the guard check`, both 24 Nov 2026). .github/runner_guard.py says what it reads
+# and which Blacksmith label replaces which hosted one.
+#
+# It runs on every PR, so a ruleset can require it; nothing to install, as the script uses only
+# the standard library. The job's name, `runner-guard`, is the check a ruleset requires. This file
+# and the script are in every aicme repo with workflows (the script at .github/runner_guard.py
+# outside cube); cube's are the originals.
+name: runner-guard
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push supersedes the PR's earlier run.
+concurrency:
+  group: runner-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  runner-guard:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every job runs on Blacksmith's runners
+        run: python3 -I .github/runner_guard.py

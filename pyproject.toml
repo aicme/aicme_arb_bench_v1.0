@@ -33,6 +33,8 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 120
 target-version = "py313"
+# The runner guard is aicme/cube's scripts/runner_guard.py byte for byte, formatted by cube's rules.
+extend-exclude = [".github/runner_guard.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
